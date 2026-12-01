@@ -23,10 +23,7 @@
         "capabilities": [
           "Interactive"
         ],
-        "defaultPrompt": [
-          "Who does Acme’s governance report list as its current directors and officers?",
-          "Which signed board consent referenced in Northstar’s governance report last increased the option pool, and by how many shares?"
-        ],
+        "defaultPrompt": "What kinds of information can you pull from the governance reports I can access?",
         "logo": "./assets/equall.svg",
         "composerIcon": "./assets/equall.svg"
       },
