@@ -23,7 +23,7 @@
         "capabilities": [
           "Interactive"
         ],
-        "defaultPrompt": "What kinds of information can you pull from the governance reports I can access?",
+        "defaultPrompt": "What information can you pull from my governance reports?",
         "logo": "./assets/equall.svg",
         "composerIcon": "./assets/equall.svg"
       },
