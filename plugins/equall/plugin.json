@@ -23,7 +23,10 @@
         "capabilities": [
           "Interactive"
         ],
-        "defaultPrompt": "Which Equall data rooms can I access?",
+        "defaultPrompt": [
+          "Who does Acme’s governance report list as its current directors and officers?",
+          "Which signed board consent referenced in Northstar’s governance report last increased the option pool, and by how many shares?"
+        ],
         "logo": "./assets/equall.svg",
         "composerIcon": "./assets/equall.svg"
       },
