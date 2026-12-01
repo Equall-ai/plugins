@@ -23,7 +23,7 @@
         "capabilities": [
           "Interactive"
         ],
-        "defaultPrompt": "Which Equall data rooms can I access?",
+        "defaultPrompt": "What information can you pull from my governance reports?",
         "logo": "./assets/equall.svg",
         "composerIcon": "./assets/equall.svg"
       },
