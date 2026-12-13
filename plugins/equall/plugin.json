@@ -12,7 +12,7 @@
     "com.openai": {
       "interface": {
         "displayName": "Equall",
-        "shortDescription": "Equall governance reports and dashboards",
+        "shortDescription": "Governance and dashboards",
         "longDescription": "Find accessible Equall data rooms by name, ask questions about published governance reports, and read the source documents behind citations. Open existing Equall dashboards in ChatGPT to browse their sections and tables. Requires Equall sign-in.",
         "developerName": "Equall",
         "category": "Productivity",
