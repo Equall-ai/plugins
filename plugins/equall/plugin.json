@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "equall",
-  "version": "0.2.0",
-  "description": "Find your Equall data rooms and ask questions about published governance reports.",
+  "version": "0.3.0",
+  "description": "Find Equall data rooms, ask cited governance questions, and open dashboards in ChatGPT.",
   "homepage": "https://equall.com",
   "repository": "https://github.com/Equall-ai/plugins",
   "author": {
@@ -12,8 +12,8 @@
     "com.openai": {
       "interface": {
         "displayName": "Equall",
-        "shortDescription": "Equall governance reports",
-        "longDescription": "Find accessible Equall data rooms and answer questions about published governance reports, including leadership, share classes, investor rights, and corporate approvals. Connects to Equall at equall.com and requires Equall sign-in.",
+        "shortDescription": "Equall governance reports and dashboards",
+        "longDescription": "Find accessible Equall data rooms by name, ask questions about published governance reports, and read the source documents behind citations. Open existing Equall dashboards in ChatGPT to browse their sections and tables. Requires Equall sign-in.",
         "developerName": "Equall",
         "category": "Productivity",
         "websiteURL": "https://equall.com",
@@ -30,6 +30,24 @@
       "review": {
         "test_cases": {
           "positive": [
+            {
+              "description": "Find an accessible data room by name. Prerequisite: an authenticated reviewer account with a sample room whose name uniquely contains a known search term. Replace the placeholder before testing.",
+              "prompt": "Find the Equall data room for <sample company name> and give me its link.",
+              "tools_triggered": "list_datarooms",
+              "expected_behavior": "Call list_datarooms with the company name as search. Return the name and URL for a single match with no next_cursor. If several rooms match, show their names and links and ask the user to choose. If no room matches, ask for a refined name."
+            },
+            {
+              "description": "Open a dashboard in ChatGPT. Prerequisite: an authenticated reviewer account with a uniquely named sample room and an existing Governance dashboard with section navigation on its main editing session. Replace the placeholder before testing.",
+              "prompt": "Show me the Governance dashboard for <sample company name> in Equall.",
+              "tools_triggered": "list_datarooms, show_dashboard",
+              "expected_behavior": "Find the named room using list_datarooms with search. Pass its id and dashboard_id governance to show_dashboard. Confirm the read-only widget renders, then select a section and check that the dashboard moves to it. The widget handles view reads. If chat text accompanies the widget, use only the dashboard title."
+            },
+            {
+              "description": "Read the document behind a governance citation. Prerequisite: an authenticated reviewer account with a uniquely named sample room and a published governance report with a resolved charter citation. Replace the placeholder before testing.",
+              "prompt": "In <sample company name>'s Equall room, find the charter cited in the governance report and tell me what the cited pages say. Include the document link.",
+              "tools_triggered": "list_datarooms, get_governance_report_section, read_document",
+              "expected_behavior": "Find the room by name and retrieve core_documents. Resolve the charter citation within that response and pass its doc_id and the report's dataroom_id to read_document. Use the cited one-based page numbers when available. Follow next_start_page if the cited range spans multiple windows. Summarize the source text and include the returned document link and supporting page references."
+            },
             {
               "description": "Discover accessible data rooms. Prerequisite: an authenticated reviewer account with at least one sample data room. Start a new conversation. If the account has more than one page of rooms, this case also checks pagination.",
               "prompt": "List all the Equall data rooms I can access and include a link to each one.",

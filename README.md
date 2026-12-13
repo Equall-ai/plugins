@@ -1,6 +1,6 @@
 # Equall plugin marketplace
 
-Connect your AI agent to [Equall](https://equall.com). The Equall AI agent plugin lets you find your data rooms and ask questions about published governance reports, with citations to the underlying sources.
+Connect your AI agent to [Equall](https://equall.com). Search your data rooms by name, ask questions about published governance reports, and read the source documents behind citations. In ChatGPT, you can also open existing Equall dashboards in a read-only widget.
 
 ## Installation
 
@@ -28,10 +28,12 @@ The marketplace uses Claude Code's catalog format. The Equall plugin uses the po
 Start with a question:
 
 - “Which Equall data rooms can I access?”
+- “Find the Equall data room for Acme.”
 - “Who sits on the board of this company?”
-- “What investor approval rights are described in this governance report?”
+- “What does the document cited for investor approval rights say? Include the source link and page.”
+- “Show me the Governance dashboard for Acme.”
 
-The plugin uses your Equall account's access permissions. Choose a data room, ask about its published governance report, and follow the citations to review the source material.
+The plugin uses your Equall account's access permissions. In ChatGPT, use the dashboard widget to browse available sections and tables. Ask ChatGPT to reopen the dashboard after the underlying data changes.
 
 ## Connection
 
