@@ -1,0 +1,12 @@
+{
+  "name": "equall",
+  "version": "0.3.1",
+  "mcpServers": "./mcp.json",
+  "description": "Find Equall data rooms, ask questions about published governance reports, and read the documents behind citations.",
+  "author": {
+    "name": "Equall"
+  },
+  "homepage": "https://equall.com",
+  "privacyPolicyUrl": "https://equall.com/privacy_policy",
+  "repository": "https://github.com/Equall-ai/plugins"
+}
