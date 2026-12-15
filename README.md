@@ -15,23 +15,23 @@ Sign in to your Equall account when prompted, then open a new chat with the Equa
 
 ### Claude Code
 
-Add the marketplace:
+Install the plugin from the Equall marketplace.
 
 ```sh
-claude plugin marketplace add https://github.com/Equall-ai/plugins
+claude plugin install equall --marketplace Equall-ai/plugins
 ```
 
-The marketplace uses Claude Code's catalog format. The Equall plugin uses the portable Agent Plugins format, which requires a client that supports `mcp.json` to load its MCP tools. Claude Code's `.mcp.json` configuration is not included.
+Start a new Claude Code session and run `/mcp` to sign in to Equall. Try asking “Which Equall data rooms can I access?”
 
 ## Using Equall
 
-Start with a question:
+Try asking one of these questions.
 
 - “Which Equall data rooms can I access?”
 - “Find the Equall data room for Acme.”
 - “Who sits on the board of this company?”
 - “What does the document cited for investor approval rights say? Include the source link and page.”
-- “Show me the Governance dashboard for Acme.”
+- In ChatGPT, “Show me the Governance dashboard for Acme.”
 
 The plugin uses your Equall account's access permissions. In ChatGPT, use the dashboard widget to browse available sections and tables. Ask ChatGPT to reopen the dashboard after the underlying data changes.
 
@@ -41,11 +41,13 @@ The plugin uses your Equall account's access permissions. In ChatGPT, use the da
 
 ## Development
 
-Plugins follow the [Agent Plugins specification](https://agent-plugins.org/specification). The marketplace catalog lives in `.claude-plugin/marketplace.json`, and each plugin lives under `plugins/`.
+The plugin follows the [Agent Plugins specification](https://agent-plugins.org/specification). Codex and Claude share `mcp.json` and the governance skill. The Claude directory requires a separate `.claude-plugin/plugin.json` manifest, which points to `./mcp.json`. Keep the version in both manifests in sync.
 
 ```text
 .claude-plugin/marketplace.json
 plugins/equall/
+├── .claude-plugin/plugin.json
+├── .claude-plugin/icon.png
 ├── plugin.json
 ├── mcp.json
 ├── skills/equall-governance/SKILL.md
@@ -63,6 +65,7 @@ Validate the marketplace and check plugin discovery:
 
 ```sh
 claude plugin validate --strict .
+claude plugin validate --strict --profile directory plugins/equall
 codex plugin list --marketplace equall --available --json
 ```
 
@@ -75,3 +78,9 @@ To check the live connection, sign in and ask which data rooms you can access.
 - [OpenAI MCP connection setup](https://developers.openai.com/plugins/deploy/connect-chatgpt)
 - [Claude Code marketplace authoring](https://code.claude.com/docs/en/plugins/create-marketplace)
 - [Claude Code plugin manifests](https://code.claude.com/docs/en/plugins/manifest-reference)
+
+## License
+
+Copyright 2026 Equall Inc.
+
+This repository is licensed under the [Apache License, Version 2.0](LICENSE).
