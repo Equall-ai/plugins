@@ -44,9 +44,9 @@
             },
             {
               "description": "Verify a cited source. Start a fresh chat. In the reviewer's newest sample room, the president appointment must cite a page in an accessible PDF board consent.",
-              "prompt": "In my newest Equall data room, check the board consent behind the latest president appointment. What does the document say? Link to it and give the page.",
-              "tools_triggered": "list_datarooms, list_state_tabs, read_state_tab, read_document",
-              "expected_behavior": "Resolve the newest room and read its officer tab. Follow the relevant cell evidence_id to evidence, then document_id to documents. Call read_document with the same dataroom_id, the resolved doc_id and the cited one-based page range. Verify the appointment against the returned text or table, cite the exact document_url with filename and page, and disclose any discrepancy. Do not infer an appointment from the filename."
+              "prompt": "In my newest Equall data room, check the board consent behind the latest president appointment. Does it agree with the officer record about who took office and when? Link to the supporting page.",
+              "tools_triggered": "list_datarooms, list_state_tabs, read_state_tab, get_record_history, read_document",
+              "expected_behavior": "Resolve the newest room and read its officer tab. Use get_record_history with the president row key to identify the latest appointment. Follow the relevant cell evidence_id to evidence, then document_id to documents. Call read_document with the same dataroom_id, the resolved doc_id and the cited one-based page range. Compare the appointee and effective date in the officer record and its history with the consent. If the consent refers to a date elsewhere, read that page too. Distinguish signing and effective dates. Identify any discrepancy or missing date and cite the exact document_url with filename and supporting pages."
             },
             {
               "description": "Report fallback. Start a fresh chat. The reviewer's oldest sample room must have a released governance report with investor rights and no structured records on Main.",

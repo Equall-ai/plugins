@@ -36,6 +36,8 @@ Try asking one of these questions.
 
 The plugin is read-only and uses your Equall account's access permissions. Governance questions start with the structured company records on Main. If the room has no structured records, the plugin can use a published governance report.
 
+The `equall-diligence` skill helps the agent compare records with the documents behind them. For example, ask “Which approvals would Acme need to issue more preferred shares, and which of those approvals do the signed consents cover?” The agent can check the voting rules, identify exceptions, and flag any gaps in the evidence.
+
 ### Company records in v0.4.0
 
 | Tool | What it returns |
@@ -54,7 +56,7 @@ In ChatGPT, use the dashboard widget to browse sections and tables. If the widge
 
 ## Development
 
-The plugin follows the [Agent Plugins specification](https://agent-plugins.org/specification). Codex and Claude share `mcp.json` and the governance skill. The Claude directory requires a separate `.claude-plugin/plugin.json` manifest, which points to `./mcp.json`. Keep the version in both manifests in sync.
+The plugin follows the [Agent Plugins specification](https://agent-plugins.org/specification). Codex and Claude share `mcp.json` and the `equall-diligence` skill. The Claude directory requires a separate `.claude-plugin/plugin.json` manifest, which points to `./mcp.json`. Keep the version in both manifests in sync.
 
 ```text
 .claude-plugin/marketplace.json
@@ -63,7 +65,7 @@ plugins/equall/
 ├── .claude-plugin/icon.png
 ├── plugin.json
 ├── mcp.json
-├── skills/equall-governance/SKILL.md
+├── skills/equall-diligence/SKILL.md
 └── assets/equall.svg
 ```
 
