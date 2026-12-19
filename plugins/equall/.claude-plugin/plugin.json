@@ -1,8 +1,8 @@
 {
   "name": "equall",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "mcpServers": "./mcp.json",
-  "description": "Find Equall data rooms, ask questions about published governance reports, and read the documents behind citations.",
+  "description": "Find Equall data rooms, check company records as of a date, trace changes, and read the documents behind governance answers.",
   "author": {
     "name": "Equall"
   },

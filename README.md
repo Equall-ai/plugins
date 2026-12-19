@@ -1,6 +1,6 @@
 # Equall plugin marketplace
 
-Connect your AI agent to [Equall](https://equall.com). Search your data rooms by name, ask questions about published governance reports, and read the source documents behind citations. In ChatGPT, you can also open existing Equall dashboards in a read-only widget.
+Connect your AI agent to [Equall](https://equall.com). Find a data room by name, check company records as of a date, and trace changes back to the documents that support them. In ChatGPT, you can also open existing Equall dashboards in a read-only widget.
 
 ## Installation
 
@@ -29,11 +29,24 @@ Try asking one of these questions.
 
 - “Which Equall data rooms can I access?”
 - “Find the Equall data room for Acme.”
-- “Who sits on the board of this company?”
+- “Who sat on Acme’s board at the end of 2025? Cite the sources.”
+- “How has the number of authorized common shares changed over time?”
 - “What does the document cited for investor approval rights say? Include the source link and page.”
 - In ChatGPT, “Show me the Governance dashboard for Acme.”
 
-The plugin uses your Equall account's access permissions. In ChatGPT, use the dashboard widget to browse available sections and tables. Ask ChatGPT to reopen the dashboard after the underlying data changes.
+The plugin is read-only and uses your Equall account's access permissions. Governance questions start with the structured company records on Main. If the room has no structured records, the plugin can use a published governance report.
+
+### Company records in v0.4.0
+
+| Tool | What it returns |
+| --- | --- |
+| `list_state_tabs` | Available record types, fields and date coverage for a room. |
+| `read_state_tab` | Records at the latest covered date or a date you specify, with optional filters and supporting sources. |
+| `get_record_history` | Changes to one record in chronological order, with effective dates and available evidence. |
+
+Follow a citation to open the source in Equall, or ask the agent to read the cited PDF pages. Incomplete coverage can leave gaps in the history. A missing entry alone does not establish that an event never happened.
+
+In ChatGPT, use the dashboard widget to browse sections and tables. If the widget is unavailable, follow the dashboard link. Ask ChatGPT to reopen the dashboard after the underlying data changes.
 
 ## Connection
 
