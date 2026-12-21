@@ -3,7 +3,9 @@ name: equall-diligence
 description: Use for corporate diligence in Equall data rooms when a question calls for reconstructing ownership or leadership, checking approvals or investor rights, tracing changes, or reconciling records with source documents.
 ---
 
-Establish the company, relevant date, and action or record at issue. Start with `list_state_tabs` on Main. Use a published governance report only when Equall explicitly says the room has no structured records. An empty filter result or service error is insufficient.
+Establish the company, relevant date, and action or record at issue. Start with `get_record_types` to discover available records. Use Main by default. Pass the returned `record_type` as `type_name` to `get_records`. To trace changes, call `get_record_history` with the same `type_name` and the exact row key as `record_key`.
+
+Use a published governance report only when Equall explicitly says the room has no structured records. An empty filter result or service error is insufficient.
 
 ## Follow the question
 

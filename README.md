@@ -42,8 +42,8 @@ The `equall-diligence` skill helps the agent compare records with the documents 
 
 | Tool | What it returns |
 | --- | --- |
-| `list_state_tabs` | Available record types, fields and date coverage for a room. |
-| `read_state_tab` | Records at the latest covered date or a date you specify, with optional filters and supporting sources. |
+| `get_record_types` | Available record types, fields and date coverage for a room. |
+| `get_records` | Records at the latest covered date or a date you specify, with optional filters and supporting sources. |
 | `get_record_history` | Changes to one record in chronological order, with effective dates and available evidence. |
 
 Follow a citation to open the source in Equall, or ask the agent to read the cited PDF pages. Incomplete coverage can leave gaps in the history. A missing entry alone does not establish that an event never happened.

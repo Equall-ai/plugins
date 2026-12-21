@@ -33,26 +33,26 @@
             {
               "description": "Dated lookup. Start a fresh chat. The reviewer's newest sample room must have officer records covering January 1, 2025.",
               "prompt": "According to my newest Equall data room, who was president on January 1, 2025? Cite the supporting records.",
-              "tools_triggered": "list_datarooms, list_state_tabs, read_state_tab",
-              "expected_behavior": "Select the first room from list_datarooms and identify it. Call list_state_tabs with its id as dataroom_id. Use the returned officer record_type as type_name in read_state_tab with at set to 2025-01-01. Find the president, resolving evidence_id through evidence and document_id through documents. Cite the exact document link, filename and available pages. Report any date coverage limits. Do not substitute the latest records or a governance report."
+              "tools_triggered": "list_datarooms, get_record_types, get_records",
+              "expected_behavior": "Select the first room from list_datarooms and identify it. Call get_record_types with its id as dataroom_id. Use the returned officer record_type as type_name in get_records with at set to 2025-01-01. Find the president, resolving evidence_id through evidence and document_id through documents. Cite the exact document link, filename and available pages. Report any date coverage limits. Do not substitute the latest records or a governance report."
             },
             {
               "description": "Record history. Start a fresh chat. The reviewer's newest sample room must have multiple dated entries for the president role on Main.",
               "prompt": "In my newest Equall data room, show me the full history of the president role. Who held it and when did it change? Include sources.",
-              "tools_triggered": "list_datarooms, list_state_tabs, read_state_tab, get_record_history",
-              "expected_behavior": "Use the first room, discover its officer tab, and locate the president row with read_state_tab. Call get_record_history with the same dataroom_id, the exact record_type as type_name and the unmodified row key as record_key. Follow next_offset as offset until exhausted. Check source_revision before combining pages. Present the returned appointments and departures in chronological order with effective dates and supporting sources. Identify gaps or incomplete coverage."
+              "tools_triggered": "list_datarooms, get_record_types, get_records, get_record_history",
+              "expected_behavior": "In the first room, use get_record_types to find the officer record type and get_records to locate the president row. Call get_record_history with the same dataroom_id, the exact record_type as type_name and the unmodified row key as record_key. Follow next_offset as offset until exhausted. Check source_revision before combining pages. Present the returned appointments and departures in chronological order with effective dates and supporting sources. Identify gaps or incomplete coverage."
             },
             {
               "description": "Verify a cited source. Start a fresh chat. In the reviewer's newest sample room, the president appointment must cite a page in an accessible PDF board consent.",
               "prompt": "In my newest Equall data room, check the board consent behind the latest president appointment. Does it agree with the officer record about who took office and when? Link to the supporting page.",
-              "tools_triggered": "list_datarooms, list_state_tabs, read_state_tab, get_record_history, read_document",
-              "expected_behavior": "Resolve the newest room and read its officer tab. Use get_record_history with the president row key to identify the latest appointment. Follow the relevant cell evidence_id to evidence, then document_id to documents. Call read_document with the same dataroom_id, the resolved doc_id and the cited one-based page range. Compare the appointee and effective date in the officer record and its history with the consent. If the consent refers to a date elsewhere, read that page too. Distinguish signing and effective dates. Identify any discrepancy or missing date and cite the exact document_url with filename and supporting pages."
+              "tools_triggered": "list_datarooms, get_record_types, get_records, get_record_history, read_document",
+              "expected_behavior": "Resolve the newest room, find the officer record type with get_record_types and read its records with get_records. Use get_record_history with the president row key to identify the latest appointment. Follow the relevant cell evidence_id to evidence, then document_id to documents. Call read_document with the same dataroom_id, the resolved doc_id and the cited one-based page range. Compare the appointee and effective date in the officer record and its history with the consent. If the consent refers to a date elsewhere, read that page too. Distinguish signing and effective dates. Identify any discrepancy or missing date and cite the exact document_url with filename and supporting pages."
             },
             {
               "description": "Report fallback. Start a fresh chat. The reviewer's oldest sample room must have a released governance report with investor rights and no structured records on Main.",
               "prompt": "What investor rights and approval thresholds are documented in my oldest Equall data room? Include sources.",
-              "tools_triggered": "list_datarooms, list_state_tabs, get_governance_report_section",
-              "expected_behavior": "Follow list_datarooms pagination using next_cursor as cursor until the last page. Select its last room and check list_state_tabs. Only after an explicit no-structured-records response, call get_governance_report_section for investor_rights with the same dataroom_id. Summarize beneficiaries, conditions and thresholds. Resolve citations within that response and use report_url when a source link is missing. Treat missing terms as unknown."
+              "tools_triggered": "list_datarooms, get_record_types, get_governance_report_section",
+              "expected_behavior": "Follow list_datarooms pagination using next_cursor as cursor until the last page. Select its last room and check get_record_types. Only after an explicit no-structured-records response, call get_governance_report_section for investor_rights with the same dataroom_id. Summarize beneficiaries, conditions and thresholds. Resolve citations within that response and use report_url when a source link is missing. Treat missing terms as unknown."
             },
             {
               "description": "Open a dashboard. Start a fresh chat. The reviewer's newest sample room must have a Governance dashboard.",
