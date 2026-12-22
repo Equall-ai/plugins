@@ -7,8 +7,8 @@
     {
       "name": "equall",
       "source": "./plugins/equall",
-      "description": "Find Equall data rooms, ask cited governance questions, and open dashboards in ChatGPT."
+      "description": "Look up company records in Equall data rooms, trace changes, verify sources, and open dashboards in ChatGPT."
     }
   ],
-  "description": "Equall plugins for governance reports and data rooms."
+  "description": "Equall plugins for company records, governance reports, and data rooms."
 }

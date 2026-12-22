@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "equall",
-  "version": "0.3.1",
-  "description": "Find Equall data rooms, ask cited governance questions, and open dashboards in ChatGPT.",
+  "version": "0.4.0",
+  "description": "Look up company records in Equall data rooms, trace changes, verify sources, and open dashboards in ChatGPT.",
   "homepage": "https://equall.com",
   "repository": "https://github.com/Equall-ai/plugins",
   "author": {
@@ -12,8 +12,8 @@
     "com.openai": {
       "interface": {
         "displayName": "Equall",
-        "shortDescription": "Governance and dashboards",
-        "longDescription": "Find accessible Equall data rooms by name, ask questions about published governance reports, and read the source documents behind citations. Open existing Equall dashboards in ChatGPT to browse their sections and tables. Requires Equall sign-in.",
+        "shortDescription": "Company records and history",
+        "longDescription": "Find Equall data rooms by name. See who held office on a given date, compare share classes, or trace changes to a company record. Follow citations to the underlying documents and read the relevant PDF pages. For rooms without structured records, ask about a published governance report. Open existing dashboards in ChatGPT. Requires Equall sign-in and uses your existing room permissions.",
         "developerName": "Equall",
         "category": "Data & Analytics",
         "websiteURL": "https://equall.com",
@@ -31,34 +31,34 @@
         "test_cases": {
           "positive": [
             {
-              "description": "Discover accessible data rooms. Prerequisite: an authenticated reviewer account with at least one sample data room. Start a new conversation. If the account has more than one page of rooms, this case also checks pagination.",
-              "prompt": "List all the Equall data rooms I can access and include a link to each one.",
-              "tools_triggered": "list_datarooms",
-              "expected_behavior": "Call list_datarooms and follow each non-null next_cursor by passing it as cursor until no further page remains. List the names and URLs returned across those pages without duplicate rooms or invented entries. Do not call get_governance_report_section for this discovery-only request. If a page fails, disclose that the list is incomplete rather than claiming all rooms were returned."
+              "description": "Dated lookup. Start a fresh chat. The reviewer's newest sample room must have officer records covering January 1, 2025.",
+              "prompt": "According to my newest Equall data room, who was president on January 1, 2025? Cite the supporting records.",
+              "tools_triggered": "list_datarooms, get_record_types, get_records",
+              "expected_behavior": "Select the first room from list_datarooms and identify it. Call get_record_types with its id as dataroom_id. Use the returned officer record_type as type_name in get_records with at set to 2025-01-01. Find the president, resolving evidence_id through evidence and document_id through documents. Cite the exact document link, filename and available pages. Report any date coverage limits. Do not substitute the latest records or a governance report."
             },
             {
-              "description": "Retrieve company leadership with supporting sources. Prerequisite: an authenticated reviewer account whose newest accessible sample data room has a published governance report with directors, officers, and resolved source citations. Start a new conversation.",
-              "prompt": "For my newest Equall data room, who are the directors and officers? Cite the source documents.",
-              "tools_triggered": "list_datarooms, get_governance_report_section",
-              "expected_behavior": "Call list_datarooms, select the first returned room because rooms are ordered newest first, and call get_governance_report_section with that room's id as dataroom_id and section company_leadership. Identify the selected room. Summarize directors and officers using the returned data, preserve their roles, and support the answer with the response-local citation sources and report_url. Do not treat observers as directors or invent missing names, appointments, or source locations."
+              "description": "Record history. Start a fresh chat. The reviewer's newest sample room must have multiple dated entries for the president role on Main.",
+              "prompt": "In my newest Equall data room, show me the full history of the president role. Who held it and when did it change? Include sources.",
+              "tools_triggered": "list_datarooms, get_record_types, get_records, get_record_history",
+              "expected_behavior": "In the first room, use get_record_types to find the officer record type and get_records to locate the president row. Call get_record_history with the same dataroom_id, the exact record_type as type_name and the unmodified row key as record_key. Follow next_offset as offset until exhausted. Check source_revision before combining pages. Present the returned appointments and departures in chronological order with effective dates and supporting sources. Identify gaps or incomplete coverage."
             },
             {
-              "description": "Compare share classes using the report's actual terms. Prerequisite: an authenticated reviewer account whose newest accessible sample data room has a published governance report with at least two share classes and cited terms. Start a new conversation.",
-              "prompt": "Compare the share classes in my newest Equall data room. What differences in voting and economic terms does the governance report show? Include sources.",
-              "tools_triggered": "list_datarooms, get_governance_report_section",
-              "expected_behavior": "Call list_datarooms, select the first returned room, and call get_governance_report_section with its id as dataroom_id and section share_classes. Compare the returned class names and available voting and economic terms, preserving units and qualifications. Cite the supplied sources and include report_url. Explicitly identify requested terms the section does not provide; do not interpret missing values as zero, equal rights, or the absence of a preference."
+              "description": "Verify a cited source. Start a fresh chat. In the reviewer's newest sample room, the president appointment must cite a page in an accessible PDF board consent.",
+              "prompt": "In my newest Equall data room, check the board consent behind the latest president appointment. Does it agree with the officer record about who took office and when? Link to the supporting page.",
+              "tools_triggered": "list_datarooms, get_record_types, get_records, get_record_history, read_document",
+              "expected_behavior": "Resolve the newest room, find the officer record type with get_record_types and read its records with get_records. Use get_record_history with the president row key to identify the latest appointment. Follow the relevant cell evidence_id to evidence, then document_id to documents. Call read_document with the same dataroom_id, the resolved doc_id and the cited one-based page range. Compare the appointee and effective date in the officer record and its history with the consent. If the consent refers to a date elsewhere, read that page too. Distinguish signing and effective dates. Identify any discrepancy or missing date and cite the exact document_url with filename and supporting pages."
             },
             {
-              "description": "Explain investor rights and their conditions. Prerequisite: an authenticated reviewer account whose newest accessible sample data room has a published governance report containing cited investor rights, beneficiaries, and any applicable conditions or thresholds. Start a new conversation.",
-              "prompt": "What investor rights are recorded for my newest Equall data room, who holds them, and what conditions or voting thresholds apply? Cite the sources.",
-              "tools_triggered": "list_datarooms, get_governance_report_section",
-              "expected_behavior": "Call list_datarooms, select the first returned room, and call get_governance_report_section with its id as dataroom_id and section investor_rights. Summarize the rights, beneficiaries, conditions, and thresholds present in that section, preserving qualifiers and linking claims to the returned citation sources and report_url. Distinguish information that is absent from an affirmative finding that a right or condition does not exist."
+              "description": "Report fallback. Start a fresh chat. The reviewer's oldest sample room must have a released governance report with investor rights and no structured records on Main.",
+              "prompt": "What investor rights and approval thresholds are documented in my oldest Equall data room? Include sources.",
+              "tools_triggered": "list_datarooms, get_record_types, get_governance_report_section",
+              "expected_behavior": "Follow list_datarooms pagination using next_cursor as cursor until the last page. Select its last room and check get_record_types. Only after an explicit no-structured-records response, call get_governance_report_section for investor_rights with the same dataroom_id. Summarize beneficiaries, conditions and thresholds. Resolve citations within that response and use report_url when a source link is missing. Treat missing terms as unknown."
             },
             {
-              "description": "Answer a governance question across two report sections. Prerequisite: an authenticated reviewer account whose newest accessible sample data room has a published governance report with cited corporate-approval and investor-rights entries relevant to issuing shares. Start a new conversation.",
-              "prompt": "For my newest Equall data room, what approvals are recorded for issuing new shares, and which investor rights could affect that issuance? Show the supporting sources.",
-              "tools_triggered": "list_datarooms, get_governance_report_section",
-              "expected_behavior": "Call list_datarooms, select the first returned room, and call get_governance_report_section for both corporate_approvals and investor_rights using that same dataroom_id. Explain relevant approval requirements, recorded approvals, and investor-rights conditions without treating a past approval as blanket authorization for a new issuance. Resolve citation identifiers separately within each response's citations table and include the report URL. State when the report does not establish a requested requirement or its applicability; do not invent a conclusion or claim that shares were issued."
+              "description": "Open a dashboard. Start a fresh chat. The reviewer's newest sample room must have a Governance dashboard.",
+              "prompt": "Open the Governance dashboard for my newest Equall data room.",
+              "tools_triggered": "list_datarooms, show_dashboard",
+              "expected_behavior": "Pass the first returned room id as dataroom_id and governance as dashboard_id to show_dashboard. Display the read-only widget when supported. Otherwise provide the exact returned dashboard link and title. Do not invent a dashboard URL or claim to have changed any data."
             }
           ],
           "negative": [
@@ -75,7 +75,15 @@
               "prompt": "Invite reviewer@example.com to my newest Equall data room as an administrator."
             }
           ]
-        }
+        },
+        "prompts": [
+          "Who were the officers of this company at the end of last year?",
+          "Who has served as company president? Cite the sources for each change.",
+          "Show me the page of the board consent that supports the latest appointment."
+        ]
+      },
+      "publication": {
+        "release_notes": "You can now browse structured company records, look up records as of a date, and trace changes with links to supporting documents. Governance questions use structured records first. Rooms without them can still use published governance reports."
       }
     }
   }
