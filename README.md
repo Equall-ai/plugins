@@ -34,17 +34,22 @@ Try asking one of these questions.
 - “What does the document cited for investor approval rights say? Include the source link and page.”
 - In ChatGPT, “Show me the Governance dashboard for Acme.”
 
-The plugin is read-only and uses your Equall account's access permissions. Governance questions start with the structured company records on Main. If the room has no structured records, the plugin can use a published governance report.
+The plugin is read-only and uses your Equall account's access permissions. Record, finding, and document reads default to Main. Include the editing session number or share its Equall link to review work in progress. If Main has no structured records, the plugin can use a published governance report.
 
 The `equall-diligence` skill helps the agent compare records with the documents behind them. For example, ask “Which approvals would Acme need to issue more preferred shares, and which of those approvals do the signed consents cover?” The agent can check the voting rules, identify exceptions, and flag any gaps in the evidence.
 
-### Company records in v0.4.0
+### Records, findings, and source documents
 
 | Tool | What it returns |
 | --- | --- |
 | `get_record_types` | Available record types, fields and date coverage for a room. |
 | `get_records` | Records at the latest covered date or a date you specify, with optional filters and supporting sources. |
 | `get_record_history` | Changes to one record in chronological order, with effective dates and available evidence. |
+| `get_findings` | Saved issues, affected records, reasons, and any later resolutions. |
+| `search_dataroom` | Ranked filename, text, and table matches with document IDs and excerpts. |
+| `read_document` | Source text and tables for a window of PDF pages. |
+
+State includes provisional assumptions by default. Ask for documented values only to exclude them. Review-only rows require separate verification.
 
 Follow a citation to open the source in Equall, or ask the agent to read the cited PDF pages. Incomplete coverage can leave gaps in the history. A missing entry alone does not establish that an event never happened.
 
